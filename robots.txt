@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cedrichu-lgtm.github.io/whenthevoiceaccompanies/sitemap.xml

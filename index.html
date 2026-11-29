@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Voice Accompanies</title>
+<meta name="description" content="A digital exhibit by Leinuo Hu on Haydn’s English canzonettas (1794): how the keyboard leads in The Mermaid’s Song, A Pastoral Song and Fidelity, with the 1794 scores, Anne Hunter’s poems and recordings.">
+<meta name="author" content="Leinuo Hu">
+<link rel="canonical" href="https://cedrichu-lgtm.github.io/whenthevoiceaccompanies/">
+<meta name="keywords" content="Haydn, canzonettas, Anne Hunter, The Mermaid's Song, A Pastoral Song, Fidelity, collaborative piano, accompaniment, 1794, art song">
+<meta property="og:title" content="When the Voice Accompanies: Haydn’s English Canzonettas">
+<meta property="og:description" content="Who leads, voice or keyboard? A digital exhibit on three Haydn canzonettas, with the 1794 scores and Anne Hunter’s poems.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-scholarly: a calm digital exhibit for listeners and musicians, not a paper on a screen
+   IDEA the 1794 London print itself: engraved staves on laid paper, one coloured "room" per song
+   PICTURE the printed score, large, plus custom measure maps that show who sounds when
+   COLOUR paper white, engraving ink, sea teal (Mermaid), meadow green (Pastoral), storm indigo (Fidelity)
+   TYPE IM Fell English (English 18th-c. lettering) + Source Serif 4
+   LAYOUT title across the top, score full width beneath; then song rooms as full-width bands, text beside figures */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#14161b);--ink:light-dark(#1c1b18,#ecebe6);--mute:light-dark(#5d5a52,#a9a79f);
+--rule:light-dark(#d9d5c8,#33363e);--paper:#fffefb;--panel:light-dark(#f3f0e6,#1c1f26);
+--sea:light-dark(#176b80,#62b7cc);--meadow:light-dark(#4f7426,#9cc46a);--storm:light-dark(#4a3d7a,#a99be0);
+--seaF:light-dark(#e4f1f3,#122a31);--meadowF:light-dark(#edf3e2,#1b2614);--stormF:light-dark(#ecE9f5,#201c33)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1360px;margin:0 auto}
+h1,h2,h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:.4em}
+h3{font-size:24px;margin:1.4em 0 .3em}
+p{margin:0 0 1em;max-width:78ch}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+em{font-style:italic}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;padding:10px max(3vw,12px);font-size:15px;white-space:nowrap}
+nav a{flex:none;text-decoration:none;color:var(--mute);padding:4px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline}
+.hero{padding-bottom:24px}
+.byline{color:var(--mute);font-size:16px;margin-top:14px}
+.lede{font-size:clamp(19px,2.2vw,23px);line-height:1.5;max-width:72ch;margin-top:22px}
+.score{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:clamp(8px,1.5vw,18px);margin:0}
+.score img{display:block;width:100%;height:auto}
+figure{margin:28px 0}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:90ch}
+.lead-fig{position:relative;margin-top:30px}
+.count{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:18px}
+.count b{font-family:"IM Fell English",serif;font-weight:400;font-size:clamp(56px,9vw,96px);line-height:.9;color:var(--sea)}
+.count span{max-width:34ch;font-size:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);margin-top:20px}
+.four div{padding:14px 16px 4px 0;border-right:1px solid var(--rule);margin-right:16px}
+.four div:last-child{border-right:0}
+.four dt{font-family:"IM Fell English",serif;font-size:22px}
+.four dd{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.room{border-top:6px solid var(--c)}
+.room.sea{--c:var(--sea);background:var(--seaF)}
+.room.meadow{--c:var(--meadow);background:var(--meadowF)}
+.room.storm{--c:var(--storm);background:var(--stormF)}
+.tag{font-size:15px;color:var(--c);font-weight:600;margin-bottom:8px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mute);margin:10px 0 22px}
+.facts span{white-space:nowrap}
+.poem{border-left:3px solid var(--c);padding:4px 0 4px 16px;font-style:italic;margin:18px 0;max-width:46ch}
+.fig{position:relative;min-height:230px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:14px "Source Serif 4",Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.mapbox{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:18px 18px 12px;margin-top:26px}
+.mapbox h3{margin-top:0;font-size:22px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mute);margin-top:6px}
+.key i{display:inline-block;width:22px;height:10px;vertical-align:middle;margin-right:6px;border-radius:2px}
+ol.marks{margin:14px 0 0;padding-left:1.6em;font-size:15px;columns:2;column-gap:32px}
+ol.marks li{break-inside:avoid;margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--rule)}
+thead th{border-bottom:2px solid var(--ink);font-weight:600}
+td:first-child{font-family:"IM Fell English",serif;font-size:19px;white-space:nowrap}
+.pull{font-family:"IM Fell English",serif;font-size:clamp(26px,3.4vw,36px);line-height:1.2;max-width:28ch;margin:8px 0 24px}
+details{border-top:1px solid var(--rule);padding-top:14px;margin-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+.bib p{font-size:15px;padding-left:2em;text-indent:-2em;max-width:none;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:15px}
+.full{margin-top:28px;border-top:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.full summary{color:var(--c);font-size:17px}
+.pages{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;overscroll-behavior-x:contain}
+.pages figure{flex:0 0 min(440px,82%);scroll-snap-align:start;margin:0}
+.pages img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:3px}
+.pages figcaption{margin-top:6px}
+.pnav{display:flex;gap:8px;margin-top:4px}
+.pnav button{min-width:44px;min-height:44px;border-radius:999px;border:1.5px solid var(--c);background:var(--bg);color:var(--c);font:600 18px/1 'Source Serif 4',serif;cursor:pointer}
+.pnav button:hover,.pnav button:focus-visible{background:var(--c);color:#fff}
+.clips{display:flex;flex-wrap:wrap;gap:8px 10px;margin:12px 0 4px}
+.clips a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1.5px solid var(--c,var(--ink));border-radius:999px;color:var(--c,var(--ink));text-decoration:none;font-size:15px;font-weight:600;background:var(--bg)}
+.clips a span{font-weight:400;color:var(--mute);white-space:nowrap}
+.clips a:hover,.clips a:focus-visible{background:var(--c);color:#fff}
+.clips a:hover span,.clips a:focus-visible span{color:#fff}
+.listen{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 22px;font-size:15px}
+.listen a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--c);color:#fff;text-decoration:none;font-weight:600}
+.listen a:hover,.listen a:focus-visible{filter:brightness(1.12)}
+.listen span{color:var(--mute)}
+.short{background:var(--ink);color:var(--bg)}
+.short h2{margin-bottom:6px}
+.short .sub{color:color-mix(in srgb,var(--bg) 72%,var(--ink));max-width:60ch;margin-bottom:26px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.trio a{display:block;text-decoration:none;color:inherit;border-top:5px solid var(--c);padding-top:14px}
+.trio a:hover h3,.trio a:focus-visible h3{text-decoration:underline}
+.trio h3{margin:0 0 6px;font-size:26px}
+.trio .t{font-size:13px;color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin-bottom:4px}
+.trio p{font-size:16px;margin-bottom:10px}
+.c-sea{--c:var(--sea)}.c-meadow{--c:var(--meadow)}.c-storm{--c:var(--storm)}
+.b{display:inline-block;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;line-height:1.5}
+.b.k{background:var(--ink);color:var(--bg)}
+.b.v{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.b.s{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.b.s::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.short .b.k{background:var(--bg);color:var(--ink)}
+.short .b.v{color:var(--bg);box-shadow:inset 0 0 0 1.5px var(--bg)}
+.matrix{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
+.matrix th,.matrix td{padding:12px 10px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+.matrix thead th{border-bottom:2px solid var(--ink);font-family:"IM Fell English",serif;font-weight:400;font-size:19px}
+.matrix td:first-child{font-family:"Source Serif 4",serif;font-size:15px;white-space:normal;border-left:4px solid var(--c);padding-left:12px;width:22%}
+.matrix td:first-child b{display:block;font-weight:600}
+.matrix td.why{width:30%;color:var(--mute)}
+.matrix .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.go a,.go button{font:600 13px "Source Serif 4",serif;color:var(--c,var(--ink));border:1px solid currentColor;border-radius:999px;padding:5px 10px;background:none;cursor:pointer;text-decoration:none;min-height:32px;white-space:nowrap}
+.go a:hover,.go button:hover,.go a:focus-visible,.go button:focus-visible{background:var(--c,var(--ink));color:#fff}
+.mkey{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:4px 0 14px}
+ol.marks.rich{columns:1;list-style:none;padding:0;counter-reset:mk}
+ol.marks.rich li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 10px;padding:14px 8px;border-radius:6px;border-top:1px solid var(--rule);transition:background .3s;margin:0}
+ol.marks.rich li:first-child{border-top:0}
+ol.marks.rich .txt{margin:2px 0 8px}
+ol.marks.rich .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+ol.marks.rich .meta .sep{width:1px;height:20px;background:var(--rule);margin:0 4px}
+.peek{margin:12px 0 2px;max-width:560px}
+.peek img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:3px}
+.peek .pk{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-top:6px}
+.peek .pk button{font:600 13px "Source Serif 4",serif;background:none;border:0;color:var(--c,var(--ink));cursor:pointer;min-height:32px;text-decoration:underline}
+tr.peekrow td{border-left:4px solid var(--c);padding:4px 12px 16px}
+.go button[aria-expanded=true]{background:var(--c,var(--ink));color:#fff}
+ol.marks.rich li.on{background:color-mix(in srgb,var(--storm) 18%,transparent)}
+ol.marks.rich .n{width:26px;height:26px;border-radius:50%;background:var(--storm);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.reh{counter-reset:q;list-style:none;padding:0;margin:0}
+.reh li{padding:12px 0;border-top:1px solid var(--rule)}
+.reh b{display:block;font-weight:600}
+.fig svg .hit{cursor:pointer}
+@media(max-width:820px){.trio{grid-template-columns:minmax(0,1fr)}}
+.hunter{background:var(--bg)}
+.life{list-style:none;padding:0;margin:8px 0 0;border-left:2px solid var(--ink)}
+.life li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:6px 0 6px 14px;font-size:16px}
+.life b{font-family:"IM Fell English",serif;font-weight:400;font-size:20px;line-height:1.2;white-space:nowrap}
+.poems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:28px}
+.poem-card{border-top:5px solid var(--c);background:var(--panel);padding:18px 18px 14px;border-radius:0 0 4px 4px}
+.poem-card h3{margin:0 0 4px;font-size:25px}
+.poem-card .who{font-size:14px;color:var(--mute);margin-bottom:12px}
+.verse{font-family:"IM Fell English",Georgia,serif;font-size:18px;line-height:1.45;margin:0 0 14px}
+.verse span{display:block}
+.verse .st{height:.7em}
+.verse mark{background:color-mix(in srgb,var(--c) 22%,transparent);color:inherit;padding:0 2px;border-radius:2px}
+.verse mark a{text-decoration:none}
+.setnote{font-size:15px;border-top:1px solid var(--rule);padding-top:10px;margin:0}
+.setnote b{font-weight:600}
+@media(max-width:900px){.poems{grid-template-columns:minmax(0,1fr)}}
+.intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;margin-top:14px;align-items:start}
+.intro figure{margin:0}
+.intro figcaption{margin-top:6px}
+.intro figcaption b{color:var(--ink);font-weight:600}
+.intro .last .score{border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+.intro .last img{width:82%}
+.intro .last figcaption b{color:var(--sea)}
+.intro .count{margin:0;align-self:center;flex-direction:column;align-items:flex-start;gap:6px}
+.intro .count span{max-width:38ch}
+.note{font-size:14px;color:var(--mute);margin-top:12px;max-width:none}
+@media(max-width:700px){.intro{grid-template-columns:minmax(0,1fr)}}
+.glance{display:grid;grid-template-columns:minmax(0,1.05fr) repeat(3,minmax(0,1fr));gap:20px;margin-top:14px;align-items:start}
+.people{display:grid;gap:14px;align-content:start}
+.person{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:14px 16px}
+.person .role{font-size:13px;color:var(--mute)}
+.person h3{margin:2px 0 4px;font-size:24px}
+.person p{font-size:15px;margin:0}
+.person.pic{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 14px;align-items:start}
+.person.pic img{width:96px;height:120px;object-fit:cover;border-radius:3px;border:1px solid var(--rule);display:block}
+.person.pic .cap{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:8px;line-height:1.4}
+.thesis{font-family:"IM Fell English",Georgia,serif;font-size:clamp(24px,2.6vw,34px);line-height:1.3;max-width:44ch;margin:22px 0 26px}
+.thesis b{font-weight:400;color:var(--sea);font-style:italic}
+.bda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin-bottom:18px}
+.bda>div{display:block;text-decoration:none;color:inherit;padding:16px 22px 14px 0;border-right:1px solid var(--rule);margin-right:22px;position:relative}
+.bda>div:last-child{border-right:0;margin-right:0}
+.bda>div::before{content:"";position:absolute;left:0;top:-1px;width:56px;height:4px;background:var(--c)}
+.bda .when{font-size:14px;font-weight:600;color:var(--c)}
+.bda h3{font-size:clamp(22px,2vw,27px);margin:4px 0 6px}
+.bda p{font-size:16px;margin:0;color:var(--ink)}
+@media(max-width:760px){.bda{grid-template-columns:minmax(0,1fr)}.bda>div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule);padding-right:0}.bda>div:last-child{border-bottom:0}}
+.song-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-top:5px solid var(--c);background:var(--panel);border-radius:0 0 4px 4px}
+.song-card .score{border:0;border-bottom:1px solid var(--rule);border-radius:0}
+.song-card div.t{padding:12px 14px 14px}
+.song-card h3{font-size:22px;margin:0 0 4px}
+.song-card p{font-size:14px;color:var(--mute);margin:0}
+.glance-h{font-family:"IM Fell English",serif;font-size:26px;margin:34px 0 0}
+@media(max-width:1000px){.glance{grid-template-columns:repeat(3,minmax(0,1fr))}.people{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.glance{grid-template-columns:minmax(0,1fr)}.people{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.four div:nth-child(2){border-right:0}ol.marks{columns:1}}
+@media(max-width:600px){nav .wrap{gap:2px 14px;font-size:13px;padding:8px 10px}.matrix{min-width:0}.matrix td:first-child,.matrix td.why{width:auto}.matrix td:empty{display:none}body{font-size:16px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:4px 0}.stack td:first-child{white-space:normal}.stack td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);font-family:"Source Serif 4",serif}.four{grid-template-columns:minmax(0,1fr)}.four div{border-right:0;border-bottom:1px solid var(--rule);margin-right:0}}
+@media(prefers-reduced-motion:no-preference){.grow{transition:width .9s ease}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+<a href="#question">The question</a><a href="#london">London, 1794</a><a href="#hunter">Anne Hunter</a><a href="#mermaid">The Mermaid’s Song</a><a href="#pastoral">A Pastoral Song</a><a href="#fidelity">Fidelity</a><a href="#who-leads">Who holds what</a><a href="#sources">Sources</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+<h1>When the Voice Accompanies</h1>
+<p class="thesis">Haydn’s 1794 title calls the piano part “an Accompaniment.” <b>The music says otherwise.</b> In these three songs the keyboard often leads: it starts the music, carries it while the singer holds still, and has the last word. The voice owns the words; the keyboard often owns the time.</p>
+<div class="bda">
+<div class="c-sea"><span class="when">Before the voice</span><h3>The piano speaks first</h3><p><em>The Mermaid’s Song</em>: 21 bars of keyboard build the scene before the singer names it.</p></div>
+<div class="c-meadow"><span class="when">Beneath the voice</span><h3>Same notes, new meaning</h3><p><em>A Pastoral Song</em>: the singer holds one note while the piano moves, and new words change what that motion means.</p></div>
+<div class="c-storm"><span class="when">After the voice</span><h3>The piano has the last word</h3><p><em>Fidelity</em>: after a firm vow, the postlude mixes major and minor and reshapes how we hear it.</p></div>
+</div>
+<p class="byline">Shifting musical authority in three of Haydn’s English canzonettas · A digital exhibit by <span style="white-space:nowrap">Leinuo Hu</span> · MUS 5325 Seminar in the Classic Era, Baylor University</p>
+
+<p class="glance-h">The people and the songs</p>
+<div class="glance" aria-label="At a glance">
+<div class="people">
+<div class="person pic"><img src="img/haydn.jpg" alt="Portrait of Joseph Haydn by Thomas Hardy, 1791" style="object-position:50% 18%"><div><div class="role">Composer</div><h3>Joseph Haydn</h3><p>1732–1809. Published these songs in London in 1794, during the second of his two visits (1791–92 and 1794–95).</p></div><div class="cap">Thomas Hardy, oil on canvas, 1791. Royal College of Music, London.</div></div>
+<div class="person pic"><img src="img/hunter.jpg" alt="Engraving of a young woman resting her head against an urn, modelled by Anne Home" style="object-position:62% 30%"><div><div class="role">Poet</div><h3>Anne Hunter</h3><p>1742–1821. London poet and salon hostess; the set is dedicated to her as “Mrs. John Hunter.”</p></div><div class="cap">Anne Home, before her marriage, as the model for a mourning figure: W. W. Ryland after Angelica Kauffman, 1767.</div></div>
+<div class="person"><div class="role">The print</div><h3>VI Original Canzonettas</h3><p>London, 1794, “for the Voice with an Accompaniment for the Piano-Forte.” Three of its six songs are studied here.</p></div>
+</div>
+<div class="song-card c-sea"><div class="score"><img src="score/mermaid-1.jpg" alt="First page of the song, 1794 print, p. 2" width="1075" height="1521"></div><div class="t"><h3>The Mermaid’s Song</h3><p>C major · 2/4 · the piano plays alone for 21 bars</p></div></div>
+<div class="song-card c-meadow"><div class="score"><img src="score/pastoral-1.jpg" alt="First page of the song, 1794 print, p. 14" width="1075" height="1521"></div><div class="t"><h3>A Pastoral Song</h3><p>A major · 6/8 · one piano part, two poems</p></div></div>
+<div class="song-card c-storm"><div class="score"><img src="score/fidelity-1.jpg" alt="First page of the song, 1794 print, p. 26" width="1075" height="1521"></div><div class="t"><h3>Fidelity</h3><p>F minor · cut time · the piano has the last word</p></div></div>
+</div>
+<p class="glance-h">Start with the first 21 bars</p>
+<div class="lead-fig intro"><figure class="sys"><div class="score"><img src="img/intro1.jpg" alt="1794 print, The Mermaid’s Song, mm. 1–4" loading="eager"></div><figcaption><b>mm. 1–4</b> · The motive over a repeated bass</figcaption></figure><figure class="sys"><div class="score"><img src="img/intro2.jpg" alt="1794 print, The Mermaid’s Song, mm. 5–8" loading="eager"></div><figcaption><b>mm. 5–8</b> · Runs climb into a higher register</figcaption></figure><figure class="sys"><div class="score"><img src="img/intro3.jpg" alt="1794 print, The Mermaid’s Song, mm. 9–12" loading="lazy"></div><figcaption><b>mm. 9–12</b> · Sixteenth-note motion takes over</figcaption></figure><figure class="sys"><div class="score"><img src="img/intro4.jpg" alt="1794 print, The Mermaid’s Song, mm. 13–19" loading="lazy"></div><figcaption><b>mm. 13–19</b> · Dynamics swing between p and f</figcaption></figure><figure class="sys last"><div class="score"><img src="img/intro5.jpg" alt="1794 print, The Mermaid’s Song, mm. 20–22" loading="lazy"></div><figcaption><b>mm. 20–22</b> · The voice finally enters</figcaption></figure><div class="count"><b>21</b><span>measures of keyboard alone before the mermaid sings a single word. The top staff, the voice, holds nothing but rests until “Now the dancing sunbeams play.”</span></div></div>
+<p class="note">The whole introduction of “The Mermaid’s Song,” Hob. XXVIa:25, as printed in 1794 (pp. 2–3). All score examples reproduce the 1794 London print (IMSLP 367722).</p>
+</div></header>
+
+
+
+<section class="band" id="question"><div class="wrap cols">
+<div>
+<h2>Who is leading?</h2>
+<p>In rehearsal it is easy to describe the pianist as the one who follows. The score tells a more interesting story. The piano may announce a motive before the singer begins, hold harmonic tension under a sustained vocal note, or keep talking after the last word.</p>
+<p>This exhibit follows that question through three songs from Haydn’s first set of <em>VI Original Canzonettas</em>, all to poems by Anne Hunter: <em>The Mermaid’s Song</em>, <em>A Pastoral Song</em> and <em>Fidelity</em>.</p>
+</div>
+<div>
+<p class="pull">The keyboard can act as an independent narrative voice, not a second character, but a part with real authority over time, motive and meaning.</p>
+<p>That authority is never permanent. It changes hands, sometimes within a single phrase. To track it, the exhibit uses four plain kinds of musical leadership.</p>
+</div>
+</div>
+<div class="wrap">
+<dl class="four">
+<div><dt>Motivic</dt><dd>Who presents the musical idea first.</dd></div>
+<div><dt>Harmonic</dt><dd>Who creates tension and brings the cadence.</dd></div>
+<div><dt>Temporal</dt><dd>Who starts, sustains and ends a process.</dd></div>
+<div><dt>Rhetorical</dt><dd>How the words direct our attention.</dd></div>
+</dl>
+</div></section>
+
+<section class="band" id="london" style="background:var(--panel)"><div class="wrap cols">
+<div>
+<h2>London, 1794</h2>
+<p>The canzonettas were a commercial product as much as an artwork. <em>The Sun</em> advertised them on June 3, 1794, at seven shillings and sixpence, sold by Haydn and by Corri, Dussek &amp; Co. Printed copies travelled through homes, teaching studios and the hands of skilled amateurs.</p>
+<p>Haydn lived opposite the Broadwood piano makers and knew the English grand: sturdier than its Viennese cousin, with five and a half octaves and a soft pedal. That range made wide keyboard gestures possible; the score shows how Haydn used them.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Haydn at the keyboard</h3>
+<p>Haydn himself sang them. Cecilia Henslowe later remembered hearing him “play and sing his beautiful Canzonetts.” If one musician performs both parts, nobody follows anybody, yet the keyboard can still start what the voice takes up.</p>
+</div>
+</div></section>
+
+
+<section class="band hunter" id="hunter"><div class="wrap">
+<h2>Anne Hunter, the poet behind the songs</h2>
+<div class="cols">
+<div>
+<p>Anne Home Hunter was, in Caroline Grigson’s words, one of the most successful songwriters of the later eighteenth century. Yet the 1794 print never calls her a poet. She appears only as “Mrs. John Hunter,” the dedicatee, and the three songs here carry no author in their headings. Much of her work circulated anonymously or under her married name. Grigson’s biography, <em>The Life and Poems of Anne Hunter: Haydn’s Tuneful Voice</em>, helps bring the writer back into view.</p>
+<p>Her poems are not one kind of lyric. They give Haydn three very different speakers, and each speaker asks something different of the keyboard: a landscape to paint, a polite surface to keep up, a storm that will not stop.</p>
+<p>Scholars have also read the canzonettas against the Hunter household itself. Sarah Day-O’Connell connects <em>A Pastoral Song</em> and <em>Fidelity</em> to the period’s ideas about the body, sighing and death, ideas close to home in the house of London’s most famous anatomist.</p>
+</div>
+<div>
+<ol class="life">
+<li><b>1742</b><span>Born Anne Home, eldest daughter of the army surgeon Robert Home.</span></li>
+<li><b>1771</b><span>Marries the surgeon and anatomist John Hunter. In later years she hosts the leading Bluestockings at their London house.</span></li>
+<li><b>1793</b><span>John Hunter dies in October.</span></li>
+<li><b>1794</b><span>Haydn, on his second London visit, publishes <em>VI Original Canzonettas</em> to her poems, dedicated to “Mrs. John Hunter.”</span></li>
+<li><b>1802</b><span>Publishes <em>Poems, by Mrs. John Hunter</em> under her own married name.</span></li>
+<li><b>1821</b><span>Dies in London, 7 January. In all she wrote the texts of at least nine of Haydn’s fourteen English songs.</span></li>
+</ol>
+</div>
+</div>
+<div class="poems">
+<article class="poem-card c-sea"><h3>The Mermaid’s Song</h3><div class="who">A supernatural voice calls the listener down</div>
+<p class="verse"><span>Now the dancing sunbeams play</span><span>On the green and glassy sea,</span><span>Come, and <mark>I will lead the way</mark></span><span>Where the pearly treasures be.</span><span>Come with me, and we will go</span><span>Where the rocks of coral grow.</span><span>Follow, follow, follow me.</span><span class="st"></span><span>Come, behold what treasures lie</span><span>Far below the rolling waves,</span><span>Riches, hid from human eye,</span><span>Dimly shine in ocean’s caves.</span><span>Ebbing tides bear no delay,</span><span>Stormy winds are far away.</span><span>Come with me, and we will go</span><span>Where the rocks of coral grow.</span><span>Follow, follow, follow me.</span></p>
+<p class="setnote"><b>How Haydn sets it:</b> two stanzas, each closing on the refrain “Follow, follow, follow me.” The piano’s 21-bar introduction is heard only once; the second stanza begins with the voice.</p></article>
+<article class="poem-card c-meadow"><h3>A Pastoral Song</h3><div class="who">A young woman’s public duty against private loss</div>
+<p class="verse"><span>My mother bids me bind my hair</span><span>With bands of rosy hue,</span><span>Tie up my sleeves with ribbons rare,</span><span>And lace my bodice blue.</span><span class="st"></span><span>“For why,” she cries, “sit still and weep,</span><span>While others dance and <mark>play</mark>?”</span><span>Alas! I scarce can go or creep</span><span>While Lubin is away.</span><span class="st"></span><span>’Tis sad to think the days are gone</span><span>When those we love were near;</span><span>I sit upon this mossy stone</span><span>And sigh when none can hear.</span><span class="st"></span><span>And while I spin my flaxen thread,</span><span>And sing my simple <mark>lay</mark>,</span><span>The village seems asleep, or dead,</span><span>Now Lubin is away.</span></p>
+<p class="setnote"><b>How Haydn sets it:</b> four short stanzas sung as two long strophes to one piano part. “Play” and “lay” fall on the same held note, so one setting has to carry both the mother’s world and the daughter’s solitude.</p></article>
+<article class="poem-card c-storm"><h3>Fidelity</h3><div class="who">A storm outside, a vow within</div>
+<p class="verse"><span>While hollow burst the rushing winds,</span><span>And heavy beats the show’r,</span><span>This anxious, aching bosom finds</span><span><mark>No comfort</mark> in its pow’r.</span><span class="st"></span><span>For ah, my love, it little knows</span><span>What thy hard fate may be,</span><span>What bitter storm of fortune blows,</span><span>What tempests trouble thee.</span><span class="st"></span><span>A wayward fate hath spun the thread</span><span>On which our days depend,</span><span>And darkling in the checker’d shade,</span><span>She draws it to an end.</span><span class="st"></span><span>But whatsoe’er may be our doom,</span><span>The lot is cast for me,</span><span>For in the world or in the tomb,</span><span><mark>My heart is fix’d on thee</mark>.</span></p>
+<p class="setnote"><b>How Haydn sets it:</b> through-composed, not strophic. Haydn answers “No comfort” with the added cries “No, no,” and the last stanza swells to 75 bars of repeated vows before the keyboard closes alone.</p></article>
+</div>
+<p style="font-size:14px;color:var(--mute);margin-top:16px;max-width:none">Texts as sung in the 1794 print, with modern quotation marks. Hunter’s own <em>Poems</em> (1802) has small variants; <em>Fidelity</em> there begins “When hollow bursts the rushing wind.” Highlighted words are the moments discussed in the song rooms below.</p>
+</div></section>
+<section class="band room sea" id="mermaid"><div class="wrap">
+<div class="tag">Song I · Hob. XXVIa:25</div>
+<h2>The Mermaid’s Song: the piano sets the scene</h2>
+<div class="facts"><span>C major</span><span>2/4</span><span>Allegretto</span><span>Voice enters m. 22</span></div>
+<div class="listen"><a href="https://www.youtube.com/watch?v=u2W9HN66zBM" target="_blank" rel="noopener">▶ Listen on YouTube</a><span>Adrienne Csengery, soprano · Malcolm Bilson, fortepiano (Hungaroton, 1982)</span></div>
+<div class="cols">
+<div>
+<p>Before any word, the keyboard creates motion: slurred quarter notes over a repeated bass, then triplets and sixteenth-note runs climbing higher. We hear that something moves before anyone tells us what.</p>
+<p>When the singer begins “Now the dancing sunbeams play” in m. 22, the words name an image the piano has already made audible. Even then the keyboard does not step aside: in mm. 22–24 its right hand shadows the voice, so the singer joins a texture that has been running since the first bar.</p>
+<div class="clips"><a href="https://www.youtube.com/watch?v=u2W9HN66zBM&amp;t=27" target="_blank" rel="noopener">▶ Hear the voice enter, m. 22 <span>0:27–0:41</span></a></div>
+</div>
+<div>
+<blockquote class="poem">Now the dancing sunbeams play<br>…<br>I will lead the way</blockquote>
+<p>The mermaid claims leadership twice. The second time (mm. 40–44) the voice settles on “way” while the piano’s sixteenth notes carry on without a break. The voice declares the intention; the piano keeps the motion that makes it audible.</p>
+</div>
+</div>
+<figure><div class="score"><img src="img/ex2.jpg" alt="Engraved score: the voice sings “I will lead the way” and rests while the keyboard right hand continues in unbroken sixteenth notes." width="1400" height="413" loading="lazy"></div>
+<figcaption>Example 2. mm. 40–44: the second “I will lead the way” over continuous keyboard figuration (1794 ed., p. 4).</figcaption>
+<div class="clips"><a href="https://www.youtube.com/watch?v=u2W9HN66zBM&amp;t=60" target="_blank" rel="noopener">▶ Hear “I will lead the way,” mm. 40–44 <span>1:00–1:14</span></a></div></figure>
+<p>A caution: sixteenth notes are an ordinary way to animate an accompaniment, and nothing in the pitches says “waves.” What marks the keyboard’s independence is where its motion leads the text, crosses the vocal rests, or carries a short vocal phrase. The piano sets the scene, the voice names it, and the piano drives it forward again.</p>
+<details class="full"><summary>Read the full score · pp. 2–7 of the 1794 print</summary><div class="pages" id="pages-mermaid" tabindex="0" aria-label="Full score of The Mermaid’s Song, scroll sideways"><figure><img src="score/mermaid-1.jpg" alt="The Mermaid’s Song, 1794 print, page 2" width="1075" height="1521" loading="lazy"><figcaption>p. 2</figcaption></figure><figure><img src="score/mermaid-2.jpg" alt="The Mermaid’s Song, 1794 print, page 3" width="1075" height="1521" loading="lazy"><figcaption>p. 3</figcaption></figure><figure><img src="score/mermaid-3.jpg" alt="The Mermaid’s Song, 1794 print, page 4" width="1075" height="1521" loading="lazy"><figcaption>p. 4</figcaption></figure><figure><img src="score/mermaid-4.jpg" alt="The Mermaid’s Song, 1794 print, page 5" width="1075" height="1521" loading="lazy"><figcaption>p. 5</figcaption></figure><figure><img src="score/mermaid-5.jpg" alt="The Mermaid’s Song, 1794 print, page 6" width="1075" height="1521" loading="lazy"><figcaption>p. 6</figcaption></figure><figure><img src="score/mermaid-6.jpg" alt="The Mermaid’s Song, 1794 print, page 7" width="1075" height="1521" loading="lazy"><figcaption>p. 7</figcaption></figure></div><div class="pnav"><button type="button" data-t="pages-mermaid" data-d="-1" aria-label="Previous page">‹</button><button type="button" data-t="pages-mermaid" data-d="1" aria-label="Next page">›</button></div></details>
+</div></section>
+
+<section class="band room meadow" id="pastoral"><div class="wrap">
+<div class="tag">Song II · Hob. XXVIa:27</div>
+<h2>A Pastoral Song: one piano part, two poems</h2>
+<div class="facts"><span>A major</span><span>6/8</span><span>Allegretto</span><span>Voice enters on the last eighth of m. 8</span><span>Strophic: two stanzas, one setting</span></div>
+<div class="listen"><a href="https://www.youtube.com/watch?v=ihvPrghZSA0" target="_blank" rel="noopener">▶ Listen on YouTube</a><span>Adrienne Csengery, soprano · Malcolm Bilson, fortepiano (Hungaroton, 1982)</span></div>
+<div class="cols">
+<div>
+<p>The surface is graceful and simple, and that is the point. The poem is about the gap between how a young woman appears and how she feels. In the first stanza her mother orders her to bind her hair and lace her bodice, but Lubin is absent and she cannot join the play around her. In the second she sits alone on a mossy stone, spinning flax and sighing where no one hears.</p>
+<p>Both stanzas use exactly the same music. The piano does not change; the words change what we hear in it. Two-note sigh figures appear in keyboard and voice (mm. 2, 10, 12, 14, and with fz in mm. 16–18), and the piano presents them before the singer does.</p>
+</div>
+<div>
+<p>The sharpest moment is a single long note. On “play” (m. 26) the voice holds E for a full measure while the keyboard runs in sixteenth notes beneath it. In the second stanza, “lay” (m. 57) falls on the same spot with almost identical figuration.</p>
+<p>The voice holds the harmony still; the keyboard supplies the motion. In the first stanza that motion may sound like other people dancing; in the second, like the speaker’s own spinning. The pianist does not need to invent two characters. The new words do it.</p>
+</div>
+</div>
+<div class="mapbox">
+<h3>The same bars, heard twice</h3>
+<div class="fig" id="pastoralMap" style="min-height:210px" role="img" aria-label="Two stanzas of A Pastoral Song aligned bar by bar. Measure 26, play, in stanza one sits directly above measure 57, lay, in stanza two; the hovering E passage, measures 21 to 27, lines up with measures 52 to 58."></div>
+<div class="key"><span><i style="background:var(--ink)"></i>Keyboard alone</span><span><i style="background:var(--meadow)"></i>Voice and keyboard</span><span><i style="background:var(--meadow);opacity:.35"></i>Hovering on E (dominant)</span></div>
+</div>
+<figure><div class="score"><img src="img/ex3.jpg" alt="Two engraved excerpts stacked: mm. 24–27 with the long vocal E on “play,” and mm. 56–59 with the long E on “lay,” both over nearly identical keyboard sixteenth notes." width="1400" height="867" loading="lazy"></div>
+<figcaption>Example 3. (A) mm. 24–27, “still and weep while others dance and play”; (B) mm. 56–59, “sing my simple lay” (1794 ed., pp. 15, 17).</figcaption>
+<div class="clips"><a href="https://www.youtube.com/watch?v=ihvPrghZSA0&amp;t=57" target="_blank" rel="noopener">▶ Stanza 1: “play,” m. 26 <span>0:57–1:04</span></a><a href="https://www.youtube.com/watch?v=ihvPrghZSA0&amp;t=140" target="_blank" rel="noopener">▶ Stanza 2: “lay,” m. 57 <span>2:20–2:27</span></a></div></figure>
+<p>The ending makes the keyboard’s claim plain: descending sixteenth-note flourishes fill the rest after each of the last three “away”s, and a two-chord tag follows the singer’s final note.</p>
+<details class="full"><summary>Read the full score · pp. 14–17 of the 1794 print</summary><div class="pages" id="pages-pastoral" tabindex="0" aria-label="Full score of A Pastoral Song, scroll sideways"><figure><img src="score/pastoral-1.jpg" alt="A Pastoral Song, 1794 print, page 14" width="1075" height="1521" loading="lazy"><figcaption>p. 14</figcaption></figure><figure><img src="score/pastoral-2.jpg" alt="A Pastoral Song, 1794 print, page 15" width="1075" height="1521" loading="lazy"><figcaption>p. 15</figcaption></figure><figure><img src="score/pastoral-3.jpg" alt="A Pastoral Song, 1794 print, page 16" width="1075" height="1521" loading="lazy"><figcaption>p. 16</figcaption></figure><figure><img src="score/pastoral-4.jpg" alt="A Pastoral Song, 1794 print, page 17" width="1075" height="1521" loading="lazy"><figcaption>p. 17</figcaption></figure></div><div class="pnav"><button type="button" data-t="pages-pastoral" data-d="-1" aria-label="Previous page">‹</button><button type="button" data-t="pages-pastoral" data-d="1" aria-label="Next page">›</button></div></details>
+</div></section>
+
+<section class="band room storm" id="fidelity"><div class="wrap">
+<div class="tag">Song III · Hob. XXVIa:30</div>
+<h2>Fidelity: the piano has the last word</h2>
+<div class="facts"><span>F minor → F major</span><span>Cut time</span><span>Allegretto, ff</span><span>121 measures</span></div>
+<div class="listen"><a href="https://www.youtube.com/watch?v=CgUKeeuv9_Q" target="_blank" rel="noopener">▶ Listen on YouTube</a><span>Adrienne Csengery, soprano · Malcolm Bilson, fortepiano (Hungaroton, 1982)</span></div>
+<figure style="margin-top:0"><div class="score"><img src="img/ex4.jpg" alt="Engraved score: rapid keyboard figuration and the start of a chromatic descent before the voice enters." width="1325" height="380" loading="lazy"></div>
+<figcaption>Example 4. mm. 3–7: rapid figuration and the beginning of the chromatic descent, before the voice enters (1794 ed., p. 26).</figcaption></figure>
+<div class="cols">
+<div>
+<p>Fidelity opens with force: rapid demisemiquaver figures, crossing hands, and a chromatic descent that sweeps across the keyboard toward a fermata chord in m. 8. The singer enters only on that bar’s last beat, with “While hollow burst the rushing winds.” The crisis is already under way; the voice steps into it.</p>
+<p>At “No, no” (mm. 19–20) the singer seems to seize control: one note held a full bar, the second lower, under a fermata. Yet beneath both the keyboard keeps moving, and a quiet rising line leads straight on. Language draws a hard line; the music does not stop.</p>
+</div>
+<div>
+<figure style="margin-top:0"><div class="score"><img src="img/ex5.jpg" alt="Engraved score: the two cries of “no” in the voice over continuing keyboard sixteenth notes." width="1400" height="385" loading="lazy"></div>
+<figcaption>Example 5. mm. 18–22: the sustained first “no,” the fermata on the second, the keyboard moving on (p. 27).</figcaption>
+<div class="clips"><a href="https://www.youtube.com/watch?v=CgUKeeuv9_Q&amp;t=35" target="_blank" rel="noopener">▶ Hear “No, no,” mm. 19–20 <span>0:35–0:43</span></a></div></figure>
+<p>The final stanza runs from m. 47 to the end, 75 measures, longer than the rest of the song. The words insist the speaker’s heart is fixed; the music keeps growing, repeating, pausing and starting again. A vow said once sounds secure. Said again and again over a steady keyboard pulse, it starts to sound like something being defended.</p>
+</div>
+</div>
+<h3>One bar of silence, m. 91</h3>
+<p>At the end of a repeated declaration, the singer finishes “thee” and then rests for a full measure. The keyboard alone plays a slurred, descending line, D–B♭–G–E. After a short ornamented upbeat in the keyboard, the voice comes back on “for in the world” with the very same contour. This is not filler between phrases: the piano restarts the motion and marks the next rhetorical unit, and the singer follows its shape.</p>
+<figure><div class="score"><img src="img/ex7.jpg" alt="Engraved score in two excerpts: the voice ends on “thee” and rests a full bar while the keyboard plays a slurred descent D, B-flat, G, E; then the voice sings “for in the world” on the same descending notes." width="1400" height="497" loading="lazy"></div>
+<figcaption>Example 7. mm. 90–93: “thee,” a full measure of keyboard alone (m. 91), the ornamented upbeat, and the voice’s return on the same descent; the system break falls after m. 91 (1794 ed., p. 30).</figcaption></figure>
+<div class="mapbox">
+<h3>Fidelity, measure by measure</h3>
+<p style="font-size:15px;color:var(--mute);margin:0 0 4px">Tap a number to jump to its note below.</p>
+<div class="fig" id="fidelityMap" style="min-height:220px" role="img" aria-label="A map of all 121 measures of Fidelity. The keyboard plays alone through measure 8 and again from measure 110 to the end; the voice is silent in measure 91. Numbered markers show the events listed below."></div>
+<div class="key"><span><i style="background:var(--ink)"></i>Keyboard alone</span><span><i style="background:var(--storm)"></i>Voice part</span><span><i style="background:var(--storm);opacity:.35"></i>Final stanza, mm. 47–121</span></div>
+<ol class="marks rich" id="fidelityList"></ol>
+<p style="font-size:14px;color:var(--mute);margin:8px 0 0">The voice lane shows only the vocal silences discussed here, not every rest.</p>
+</div>
+<figure><div class="score"><img src="img/ex6.jpg" alt="Two engraved excerpts: the last sung words with the keyboard postlude beginning, and the closing bars with flats in the bass." width="1400" height="923" loading="lazy"></div>
+<figcaption>Example 6. (A) mm. 107–111, the final sung words and the start of the postlude; (B) mm. 117–121, the closing measures (p. 31).</figcaption>
+<div class="clips"><a href="https://www.youtube.com/watch?v=CgUKeeuv9_Q&amp;t=231" target="_blank" rel="noopener">▶ Hear the last “thee” and the postlude, m. 110 <span>3:51–4:04</span></a></div></figure>
+<p>After the last “thee,” the voice falls silent for good and the keyboard goes on alone. The key signature says F major, but flats in the bass keep F minor in the ear. The text has ended in certainty; the piano ends in mixture. It neither contradicts the speaker nor reveals a secret truth. The final statement belongs to the singer; the final hearing is shared with the instrument.</p>
+<details class="full"><summary>Read the full score · pp. 26–31 of the 1794 print</summary><div class="pages" id="pages-fidelity" tabindex="0" aria-label="Full score of Fidelity, scroll sideways"><figure><img src="score/fidelity-1.jpg" alt="Fidelity, 1794 print, page 26" width="1075" height="1521" loading="lazy"><figcaption>p. 26</figcaption></figure><figure><img src="score/fidelity-2.jpg" alt="Fidelity, 1794 print, page 27" width="1075" height="1521" loading="lazy"><figcaption>p. 27</figcaption></figure><figure><img src="score/fidelity-3.jpg" alt="Fidelity, 1794 print, page 28" width="1075" height="1521" loading="lazy"><figcaption>p. 28</figcaption></figure><figure><img src="score/fidelity-4.jpg" alt="Fidelity, 1794 print, page 29" width="1075" height="1521" loading="lazy"><figcaption>p. 29</figcaption></figure><figure><img src="score/fidelity-5.jpg" alt="Fidelity, 1794 print, page 30" width="1075" height="1521" loading="lazy"><figcaption>p. 30</figcaption></figure><figure><img src="score/fidelity-6.jpg" alt="Fidelity, 1794 print, page 31" width="1075" height="1521" loading="lazy"><figcaption>p. 31</figcaption></figure></div><div class="pnav"><button type="button" data-t="pages-fidelity" data-d="-1" aria-label="Previous page">‹</button><button type="button" data-t="pages-fidelity" data-d="1" aria-label="Next page">›</button></div></details>
+</div></section>
+
+<section class="band" id="who-leads"><div class="wrap">
+<h2>Who holds which kind of authority</h2>
+<p>Eight moments from the three songs, read through the four kinds of leadership defined above. A blank cell means the passage does not make that kind of authority the point. “Show p.” opens that page of the 1794 print right in the row; ▶ jumps to that moment in the recording.</p>
+<div class="mkey"><span><span class="b k">Keyboard</span> holds it</span><span><span class="b v">Voice</span> holds it</span><span><span class="b s">Shared</span> both parts decide together</span></div>
+<div class="scroll"><table class="matrix stack"><thead><tr><th>Moment</th><th>Motivic</th><th>Harmonic</th><th>Temporal</th><th>Rhetorical</th><th>Why</th></tr></thead><tbody><tr style="--c:var(--sea)"><td><b>mm. 1–21, the introduction</b>The Mermaid’s Song<div class="go"><button type="button" data-song="mermaid" data-page="2" aria-expanded="false">Show p. 2</button></div></td><td data-l="Motivic"><span class="b k">Keyboard</span></td><td data-l="Harmonic"></td><td data-l="Temporal"><span class="b k">Keyboard</span></td><td data-l="Rhetorical"></td><td class="why" data-l="Why">The keyboard presents the motive and sets the tempo before the singer begins.</td></tr><tr style="--c:var(--sea)"><td><b>m. 22, voice enters</b>The Mermaid’s Song<div class="go"><button type="button" data-song="mermaid" data-page="3" aria-expanded="false">Show p. 3</button><a href="https://www.youtube.com/watch?v=u2W9HN66zBM&amp;t=27" target="_blank" rel="noopener">▶ 0:27</a></div></td><td data-l="Motivic"><span class="b s">Shared</span></td><td data-l="Harmonic"></td><td data-l="Temporal"></td><td data-l="Rhetorical"><span class="b v">Voice</span></td><td class="why" data-l="Why">The voice names a scene the piano already made audible; the right hand shadows the vocal line.</td></tr><tr style="--c:var(--sea)"><td><b>mm. 40–44, “I will lead the way”</b>The Mermaid’s Song<div class="go"><button type="button" data-song="mermaid" data-page="4" aria-expanded="false">Show p. 4</button><a href="https://www.youtube.com/watch?v=u2W9HN66zBM&amp;t=60" target="_blank" rel="noopener">▶ 1:00</a></div></td><td data-l="Motivic"></td><td data-l="Harmonic"></td><td data-l="Temporal"><span class="b k">Keyboard</span></td><td data-l="Rhetorical"><span class="b v">Voice</span></td><td class="why" data-l="Why">The words claim leadership; the unbroken sixteenths keep the motion going.</td></tr><tr style="--c:var(--meadow)"><td><b>m. 26 “play” · m. 57 “lay”</b>A Pastoral Song<div class="go"><button type="button" data-song="pastoral" data-page="15" aria-expanded="false">Show p. 15</button><button type="button" data-song="pastoral" data-page="17" aria-expanded="false">Show p. 17</button><a href="https://www.youtube.com/watch?v=ihvPrghZSA0&amp;t=57" target="_blank" rel="noopener">▶ 0:57</a><a href="https://www.youtube.com/watch?v=ihvPrghZSA0&amp;t=140" target="_blank" rel="noopener">▶ 2:20</a></div></td><td data-l="Motivic"></td><td data-l="Harmonic"><span class="b v">Voice</span></td><td data-l="Temporal"><span class="b k">Keyboard</span></td><td data-l="Rhetorical"><span class="b v">Voice</span></td><td class="why" data-l="Why">The held E keeps the harmony still while the keyboard moves; the new text changes what the motion means.</td></tr><tr style="--c:var(--storm)"><td><b>m. 8, fermata</b>Fidelity<div class="go"><button type="button" data-song="fidelity" data-page="26" aria-expanded="false">Show p. 26</button></div></td><td data-l="Motivic"></td><td data-l="Harmonic"></td><td data-l="Temporal"><span class="b s">Shared</span></td><td data-l="Rhetorical"></td><td class="why" data-l="Why">The keyboard has prepared the crisis; both performers decide how long the chord lasts before “While.”</td></tr><tr style="--c:var(--storm)"><td><b>mm. 19–20, “No, no”</b>Fidelity<div class="go"><button type="button" data-song="fidelity" data-page="27" aria-expanded="false">Show p. 27</button><a href="https://www.youtube.com/watch?v=CgUKeeuv9_Q&amp;t=35" target="_blank" rel="noopener">▶ 0:35</a></div></td><td data-l="Motivic"></td><td data-l="Harmonic"></td><td data-l="Temporal"><span class="b k">Keyboard</span></td><td data-l="Rhetorical"><span class="b v">Voice</span></td><td class="why" data-l="Why">The voice draws a hard line in words; the keyboard figuration does not stop.</td></tr><tr style="--c:var(--storm)"><td><b>m. 91, a bar of vocal silence</b>Fidelity<div class="go"><button type="button" data-song="fidelity" data-page="30" aria-expanded="false">Show p. 30</button></div></td><td data-l="Motivic"><span class="b k">Keyboard</span></td><td data-l="Harmonic"></td><td data-l="Temporal"><span class="b k">Keyboard</span></td><td data-l="Rhetorical"></td><td class="why" data-l="Why">The keyboard plays the D–B♭–G–E descent that the voice then takes up on “in the world.”</td></tr><tr style="--c:var(--storm)"><td><b>mm. 110–121, postlude</b>Fidelity<div class="go"><button type="button" data-song="fidelity" data-page="31" aria-expanded="false">Show p. 31</button><a href="https://www.youtube.com/watch?v=CgUKeeuv9_Q&amp;t=231" target="_blank" rel="noopener">▶ 3:51</a></div></td><td data-l="Motivic"></td><td data-l="Harmonic"><span class="b k">Keyboard</span></td><td data-l="Temporal"><span class="b k">Keyboard</span></td><td data-l="Rhetorical"></td><td class="why" data-l="Why">After the last word, F major with E-flats in the bass leaves the vow’s certainty open. The final statement stays the singer’s.</td></tr></tbody></table></div>
+<p style="margin-top:18px"><b>The pattern.</b> In six of these eight moments the keyboard holds temporal authority, and in one more (Fidelity, m. 8) it is shared. Wherever the words themselves are the point, rhetorical authority belongs to the voice. The singer carries Hunter’s poem; the piano very often carries its time, far more often than “an Accompaniment for the Piano-Forte” suggests.</p>
+<details><summary>Table 1 from the paper: what the keyboard does before, during and after the voice</summary>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Song</th><th>Before the voice</th><th>While the voice sings or rests</th><th>After the voice</th></tr></thead>
+<tbody>
+<tr><td>The Mermaid’s Song</td><td data-l="Before the voice">Keyboard alone for 21 measures; the second verse begins at once with the voice.</td><td data-l="While the voice sings or rests">Right hand shadows the voice at its entry (mm. 22–24); sixteenth-note motion continues under “way” and across vocal rests (mm. 40–44).</td><td data-l="After the voice">Keyboard finishes the final bar alone and adds two more, ending on a fermata chord.</td></tr>
+<tr><td>A Pastoral Song</td><td data-l="Before the voice">Keyboard alone until the last eighth of m. 8; the second verse begins with the voice.</td><td data-l="While the voice sings or rests">Voice holds E a full measure (“play,” m. 26; “lay,” m. 57) while the keyboard moves in sixteenth notes.</td><td data-l="After the voice">Descending flourishes after each final “away”; a two-chord tag after the last.</td></tr>
+<tr><td>Fidelity</td><td data-l="Before the voice">Keyboard alone through m. 7; fermata chord in m. 8; voice enters on its last beat.</td><td data-l="While the voice sings or rests">“No, no” (mm. 19–20) over moving keyboard; a full measure of vocal silence before “in the world” (m. 91).</td><td data-l="After the voice">Postlude from the second half of m. 110 to m. 121, F major with E-flats in the bass.</td></tr>
+</tbody></table></div></details>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap cols">
+<div>
+<h2>From Haydn’s parlour to today’s duo</h2>
+<p>When Haydn sang and played, one musician balanced both parts. A modern duo negotiates the same balance between two people, by listening. That is the lesson I take as a collaborative pianist: not to claim more room for the keyboard, but to hear in each moment which part is leading, supporting or giving way.</p>
+<p>A pianist who treats every vocal rest as a chance for a solo can break the singer’s sentence. A singer who treats every keyboard gesture as an interruption can break a process the introduction set in motion. In Fidelity’s m. 8 fermata, someone has to decide how long the chord lasts before “While” can sound natural.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Three questions to bring into rehearsal</h3>
+<ol class="reh">
+<li><b>Fidelity, m. 8: how long is the fermata?</b>The keyboard has built the storm; the singer’s “While” has to sound natural after it. Decide the length together, not by habit.</li>
+<li><b>Pastoral, “play” and “lay”: who moves while the voice holds?</b>The singer keeps the harmony still on a long E; the keyboard’s sixteenths carry the time. The pianist neither waits nor rushes the singer through it.</li>
+<li><b>When the voice rests, is the piano filling or restarting?</b>Under “I will lead the way” and in Fidelity’s m. 91 the keyboard restarts the motion the voice then joins. Play it as a lead-in, not as a solo.</li>
+</ol>
+<p class="pull" style="margin-top:22px">Accompaniment describes the scoring. It cannot, by itself, tell us who directs the musical story.</p>
+</div>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+<h2>Sources</h2>
+<p>This exhibit is drawn from my seminar paper, “When the Voice Accompanies: The Shift of Musical Authority in Three of Haydn’s English Canzonettas” (Dr. Laurel E. Zeiss, MUS 5325, Baylor University, Fall 2026). It builds especially on Sarah Day-O’Connell’s readings of <em>A Pastoral Song</em> and <em>Fidelity</em>, asking a different question: what passes between the two parts.</p>
+<details><summary>Bibliography</summary><div class="bib" id="bib"></div></details>
+</div></section>
+
+<footer class="band"><div class="wrap">Leinuo Hu · Collaborative Piano, Baylor University · Score images: Haydn, <em>Dr. Haydn’s VI Original Canzonettas</em> (London, 1794), public domain, via IMSLP. Recordings link to the official Hungaroton uploads on YouTube.</div></footer>
+
+<script>
+{
+const bib=[
+["Brown, A. Peter. “Musical Settings of Anne Hunter’s Poetry: From National Song to Canzonetta.” ","Journal of the American Musicological Society"," 47, no. 1 (1994): 39–89.","https://doi.org/10.2307/3128836"],
+["Brown, Marshall. “The Poetry of Haydn’s Songs: Sexuality, Repetition, Whimsy.” In ","Haydn and the Performance of Rhetoric",", edited by Tom Beghin and Sander M. Goldberg, 229–50. Chicago: University of Chicago Press, 2007.",""],
+["Day-O’Connell, Sarah. “Anatomy, Industry, and the English Canzonet (1770–1820): Placing Women in the Private Sphere.” PhD diss., Cornell University, 2004.","","","https://hdl.handle.net/1813/163"],
+["———. “The Clock Still Points Its Moral to the Heart: Singing about Time in Haydn’s London.” In ","Zyklus und Prozess: Joseph Haydn und die Zeit",", edited by Marie-Agnes Dittrich, Martin Eybl, and Reinhard Kapp, 153–78. Vienna: Böhlau, 2012.","https://www.skidmore.edu/music/documents/Sarah-ZyklusProzessClockPoints.pdf"],
+["———. “The Composer, the Surgeon, His Wife and Her Poems: Haydn and the Anatomy of the English Canzonetta.” ","Eighteenth-Century Music"," 6, no. 1 (2009): 77–112.","https://doi.org/10.1017/S1478570609001742"],
+["Grigson, Caroline. ","The Life and Poems of Anne Hunter: Haydn’s Tuneful Voice",". Introduction by Isobel Armstrong. Liverpool: Liverpool University Press, 2009.","https://doi.org/10.5949/UPO9781846315886"],
+["Haydn, Joseph. ","Dr. Haydn’s VI Original Canzonettas: For the Voice with an Accompaniment for the Piano Forte",". London: Printed for the author, [1794]. Wellcome Collection. Facsimile: IMSLP.","https://imslp.org/wiki/6_English_Canzonettas,_Hob.XXVIa:25-30_(Haydn,_Joseph)"],
+["Heigemeir, Ray. “Haydn’s English Songs: The Canzonettas.” Stanford University Libraries, October 31, 2024.","","","https://library.stanford.edu/news/haydns-english-songs-canzonettas"],
+["Komlós, Katalin. “Miscellaneous Vocal Genres.” In ","The Cambridge Companion to Haydn",", edited by Caryl Clark, 164–75. Cambridge: Cambridge University Press, 2005.","https://doi.org/10.1017/CCOL9780521833479.013"],
+["Landon, H. C. Robbins. ","Haydn in England, 1791–1795",". Vol. 3 of Haydn: Chronicle and Works. Bloomington: Indiana University Press, 1976.",""],
+["November, Nancy. “Haydn’s Melancholy Voice: Lost Dialectics in His Late Chamber Music and English Songs.” ","Eighteenth-Century Music"," 4, no. 1 (2007): 71–106.","https://doi.org/10.1017/S1478570607000711"],
+["Rice, John A. ","Music in the Eighteenth Century",". New York: W. W. Norton, 2013.",""],
+["Wheelock, Gretchen A. “Marriage à la Mode: Haydn’s Instrumental Works ‘Englished’ for Voice and Piano.” ","Journal of Musicology"," 8, no. 3 (1990): 357–97.","https://doi.org/10.2307/763786"]];
+document.getElementById('bib').innerHTML=bib.map(([a,i,b,u])=>`<p>${a}${i?`<em>${i}</em>`:''}${b} ${u?`<a href="${u}" target="_blank" rel="noopener">${u}</a>`:''}</p>`).join('');
+
+const FY="https://www.youtube.com/watch?v=CgUKeeuv9_Q";
+const fidMarks=[[8,"m. 8","Fermata chord; the voice enters on the last beat of the bar.",26,null,[["s","Shared · temporal"]]],
+[19.5,"mm. 19–20","“No, no”: the voice draws a hard line; the keyboard keeps moving.",27,35,[["v","Voice · rhetorical"],["k","Keyboard · temporal"]]],
+[21,"m. 21","Second section turns toward A-flat major, brighter but tense.",27,null,[]],
+[37,"m. 37","Third stanza; the keyboard grows more active again.",27,null,[]],
+[53,"m. 53","“For in the world, or in the Tomb”: the signature changes to F major.",28,null,[]],
+[71,"m. 71","Adagio on “my heart” (again at m. 103), then Tempo primo at once.",29,null,[["v","Voice · rhetorical"]]],
+[91,"m. 91","A full bar of vocal silence; the keyboard’s descent leads into “in the world.”",30,null,[["k","Keyboard · motivic"],["k","Keyboard · temporal"]]],
+[110,"m. 110","Last sung “thee”; the keyboard postlude begins.",31,231,[["k","Keyboard · temporal"]]],
+[115,"m. 115","Closing bars: F major with E-flats in the bass.",31,null,[["k","Keyboard · harmonic"]]]];
+document.getElementById('fidelityList').innerHTML=fidMarks.map(([m,lab,t,pgn,sec,who],i)=>`<li id="fm-${i+1}"><span class="n">${i+1}</span><div><p class="txt"><b>${lab}</b> · ${t}</p><div class="meta go" style="--c:var(--storm)">${who.map(([c,w])=>`<span class="b ${c}">${w}</span>`).join('')}${who.length?'<span class="sep"></span>':''}<button type="button" data-song="fidelity" data-page="${pgn}" aria-expanded="false">Show p. ${pgn}</button>${sec!=null?`<a href="${FY}&t=${sec}" target="_blank" rel="noopener">▶ Listen ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</a>`:''}</div></div></li>`).join('');
+
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fs=document.getElementById('fidelityMap');
+const drawF=()=>{const W=fs.clientWidth,H=fs.clientHeight,L=8,R=8,x=m=>L+(m-1)/121*(W-L-R),narrow=W<520;
+let g=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+const yK=H*0.42,yV=H*0.68,bh=16;
+g+=`<rect x="${x(47)}" y="${yK-bh/2-30}" width="${x(122)-x(47)}" height="${yV-yK+bh+38}" fill="var(--storm)" opacity=".12" rx="3"/>`;
+g+=`<rect x="${x(1)}" y="${yK-bh/2}" width="${x(122)-x(1)}" height="${bh}" fill="var(--ink)" opacity=".85" rx="2"/>`;
+[[8.75,91],[92,110.6]].forEach(([a,b])=>g+=`<rect x="${x(a)}" y="${yV-bh/2}" width="${x(b)-x(a)}" height="${bh}" fill="var(--storm)" rx="2"/>`);
+g+=`<text x="${x(1)}" y="${yK+bh/2+18}" style="font-size:13px">Keyboard</text><text x="${x(1)}" y="${yV+bh/2+18}" style="font-size:13px">Voice</text>`;
+let lastX=-99,lift=0;
+fidMarks.forEach(([m],i)=>{const X=x(m);lift=(X-lastX<26&&!lift)?26:0;lastX=X;const cy=yK-bh/2-24-lift;
+g+=`<line x1="${X}" x2="${X}" y1="${cy+11}" y2="${yV+bh/2}" stroke="var(--ink)" stroke-width="1" opacity=".45"/>`;
+g+=`<circle class="hit" data-i="${i+1}" cx="${X}" cy="${cy}" r="11" fill="var(--storm)"/><text x="${X}" y="${cy+4.5}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:13px;pointer-events:none">${i+1}</text>`;});
+[1,47,121].concat(narrow?[]:[21,91,110]).forEach(m=>g+=`<text x="${x(m)}" y="${H-6}" text-anchor="${m===1?'start':m===121?'end':'middle'}" style="font-size:13px;fill:var(--mute)">m. ${m}</text>`);
+fs.innerHTML=g+'</svg>'};
+const roF=new ResizeObserver(drawF);roF.observe(fs);
+
+const ps=document.getElementById('pastoralMap');
+const drawP=()=>{const W=ps.clientWidth,H=ps.clientHeight,lab=W<520?28:96,L=lab,R=10,bars=39,x=b=>L+(b)/bars*(W-L-R),bh=18;
+let g=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+const rows=[{y:H*0.28,name:W<520?'I':'Stanza 1',off:0,word:'“play”'},{y:H*0.62,name:W<520?'II':'Stanza 2',off:31,word:'“lay”'}];
+g+=`<rect x="${x(20)}" y="${rows[0].y-bh/2-6}" width="${x(27)-x(20)}" height="${rows[1].y-rows[0].y+bh+12}" fill="var(--meadow)" opacity=".18" rx="3"/>`;
+rows.forEach((r,i)=>{
+ if(i===0)g+=`<rect x="${x(0)}" y="${r.y-bh/2}" width="${x(8)-x(0)}" height="${bh}" fill="var(--ink)" opacity=".85" rx="2"/>`;
+ g+=`<rect x="${x(8)}" y="${r.y-bh/2}" width="${x(39)-x(8)}" height="${bh}" fill="var(--meadow)" rx="2"/>`;
+ g+=`<rect x="${x(25)}" y="${r.y-bh/2-4}" width="${x(26)-x(25)}" height="${bh+8}" fill="var(--ink)" rx="1"/>`;
+ g+=`<text x="${4}" y="${r.y+5}">${r.name}</text>`;
+ g+=`<text x="${x(25.5)}" y="${i?r.y+bh/2+20:r.y-bh/2-10}" text-anchor="middle">${r.word} m. ${26+r.off}</text>`;});
+g+=`<text x="${x(0)}" y="${H-6}" style="font-size:13px;fill:var(--mute)">m. 1</text><text x="${x(39)}" y="${H-6}" text-anchor="end" style="font-size:13px;fill:var(--mute)">${W<520?'mm. 39 / 70':'m. 39 · second stanza mm. 40–70'}</text>`;
+if(W>=520)g+=`<text x="${x(4)}" y="${rows[0].y+bh/2+20}" text-anchor="middle" style="font-size:13px;fill:var(--mute)">piano alone</text>`;
+ps.innerHTML=g+'</svg>'};
+const roP=new ResizeObserver(drawP);roP.observe(ps);
+fs.addEventListener('click',e=>{const c=e.target.closest('.hit');if(!c)return;const li=document.getElementById('fm-'+c.dataset.i);if(!li)return;li.scrollIntoView({behavior:'smooth',block:'nearest'});li.classList.add('on');setTimeout(()=>li.classList.remove('on'),1800)});
+const first={mermaid:2,pastoral:14,fidelity:26};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;const song=b.dataset.song,pn=+b.dataset.page,id='pk-'+song+'-'+pn+'-'+(b.closest('li,tr')?.id||b.closest('tr')?.rowIndex);
+const host=b.closest('li')||b.closest('tr');const open=b.getAttribute('aria-expanded')==='true';
+host.parentNode.querySelectorAll('.peek,.peekrow').forEach(x=>{if(x.closest('li')===host||x.previousElementSibling===host)x.remove()});
+host.querySelectorAll('button[data-page]').forEach(x=>{x.setAttribute('aria-expanded','false');x.textContent='Show p. '+x.dataset.page});
+if(open)return;
+const idx=pn-first[song]+1;const pane=document.createElement('div');pane.className='peek';
+const img=document.createElement('img');img.src='score/'+song+'-'+idx+'.jpg';img.alt='Page '+pn+' of the 1794 print';img.width=1075;img.height=1521;
+const bar=document.createElement('div');bar.className='pk';const cap=document.createElement('span');cap.textContent='p. '+pn+' of the 1794 print';const cl=document.createElement('button');cl.type='button';cl.textContent='Close';
+cl.addEventListener('click',()=>{b.click()});bar.append(cap,cl);pane.append(img,bar);
+if(host.tagName==='LI'){host.querySelector('div').appendChild(pane)}else{const tr=document.createElement('tr');tr.className='peekrow';tr.style.cssText=host.getAttribute('style')||'';const td=document.createElement('td');td.colSpan=6;td.appendChild(pane);tr.appendChild(td);host.after(tr)}
+b.setAttribute('aria-expanded','true');b.textContent='Hide p. '+pn});
+
+document.querySelectorAll('.pnav button').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.t);const f=el.querySelector('figure');const step=f?f.getBoundingClientRect().width+16:300;el.scrollBy({left:step*Number(b.dataset.d),behavior:'smooth'})}));
+document.querySelectorAll('.pages').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const f=el.querySelector('figure');el.scrollBy({left:(f.getBoundingClientRect().width+16)*(e.key==='ArrowRight'?1:-1),behavior:'smooth'})}}));
+
+}
+</script>
+</body>
+</html>
